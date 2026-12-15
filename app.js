@@ -347,7 +347,7 @@ function showAdmin() {
   for (var i = 0; i < orders.length; i++) {
     var o = orders[i];
     html += '<div style="background:#111;border:1px solid #444;border-radius:14px;padding:14px;margin:10px 0"><b>' + o.name + '</b> - ' + o.price + '<br>العميل: ' + o.pubg + ' | ' + o.phone + '<br>الحالة: ' + o.status + ' | ' + o.time + '<br>';
-    if (o.shot) { html += '<img src="' + o.shot + '" style="width:100%;max-width:300px;border-radius:10px;margin-top:8px>'; }
+    if (o.shot) { html += '<img src="' + o.shot + '" style="width:100%;max-width:300px;border-radius:10px;margin-top:8px">'; }
     html += '<br><button onclick="doneOrder(' + i + ')" style="padding:8px 14px;background:#25D366;border:0;border-radius:8px;cursor:pointer;color:#fff;margin-top:8px">تم</button> <button onclick="delOrder(' + i + ')" style="padding:8px 14px;background:#c00;border:0;border-radius:8px;cursor:pointer;color:#fff">حذف</button></div>';
   }
   html += copyrightHtml() + '</div>';
