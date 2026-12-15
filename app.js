@@ -237,8 +237,8 @@ function showHome() {
   if (lang === "ar") { html += '<p style="color:#ccc;line-height:1.8">اقل كمية: 10,000 تشتري من شيكو<br>سعر البيع (تشتري من شيكو): <b style="color:#e8c96a">10,000 بـ 38.25 ج</b><br>سعر الشراء (تبيع لشيكو): <b style="color:#25D366">10,000 بـ 22 ج</b><br>لو عايز كمية اكبر، اطلب هيحسبهالك بسعرالجملة. </p>'; }
   else { html += '<p style="color:#ccc;line-height:1.8">Min: 10,000 Popularity<br>Sell Price (buy from Sheko): <b style="color:#e8c96a">10,000 - 38.25 EGP</b><br>Buy Price (sell to Sheko): <b style="color:#25D366">10,000 - 22 EGP</b></p>'; }
   html += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px">';
-  html += '<div style="' + cardStyle() + '">' + whiteLine("10,000 شعبية") + orangeLine("38.25 ج  ") + priceLine("38.25 ج") + orderBtn("Pop", esc("10000 شعبية"), esc("38.25 ج")) + '</div>';
-  html += '<div style="' + cardStyle() + '">' + whiteLine("بيع شعبية لشيكو") + orangeLine("10,000 بـ 22 ج") + priceLine("22 ج") + orderBtn("PopSell", esc("بيع 10000 شعبية لشيكو"), esc("22 ج")) + '</div>';
+  html += '<div style="' + cardStyle() + '">' + whiteLine("اشتري 10,000 شعبية من شيكو") + priceLine("38.25 ج") + orderBtn("Pop", esc("10000 شعبية"), esc("38.25 ج")) + '</div>';
+  html += '<div style="' + cardStyle() + '">' + whiteLine("بيع 10,000 شعبية لشيكو") + priceLine("22 ج") + orderBtn("PopSell", esc("بيع 10000 شعبية لشيكو"), esc("22 ج")) + '</div>';
   html += '</div>';
   html += '<h2 style="color:#e8c96a;margin-top:28px">' + t("millionTitle") + '</h2>';
   html += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px">' + millionCards + '</div>';
@@ -353,7 +353,7 @@ function showAdmin() {
   html += copyrightHtml() + '</div>';
   document.body.innerHTML = html;
 }
-function doneOrder(i) { orders[i].status = "تم"; localStorage.setItem("sheko_orders", JSON.stringify(orders)); showAdmin(); }
+function doneOrder(i) { orders[i].status = "تم تنفيذ طلبك"; localStorage.setItem("sheko_orders", JSON.stringify(orders)); alert("تم تنفيذ طلبك"); showAdmin(); }
 function delOrder(i) { orders.splice(i, 1); localStorage.setItem("sheko_orders", JSON.stringify(orders)); showAdmin(); }
 
 showHome();
